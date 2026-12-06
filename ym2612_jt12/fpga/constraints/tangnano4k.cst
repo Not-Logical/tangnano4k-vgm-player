@@ -1,0 +1,58 @@
+// Tang Nano 4K (GW1NSR-LV4CQN48) pin assignment
+// VCCIO (schematic / Sipeed pinout): bank0 3.3 V, bank1 3.3 V, bank2 2.5 V, bank3 1.8 V.
+// HDMI pins 27-32,34,35 carry 100 nF + 49.9 ohm to 3.3 V: use only for slow inputs.
+
+IO_LOC "clk27" 45;
+IO_PORT "clk27" IO_TYPE=LVCMOS33 PULL_MODE=UP;
+
+IO_LOC "led" 10;
+IO_PORT "led" IO_TYPE=LVCMOS33 PULL_MODE=NONE DRIVE=8;
+
+// on-board push buttons (S1 = pin 15, S2 = pin 14)
+IO_LOC "key1_n" 15;
+IO_PORT "key1_n" PULL_MODE=UP BANK_VCCIO=1.8;
+IO_LOC "key2_n" 14;
+IO_PORT "key2_n" PULL_MODE=UP BANK_VCCIO=1.8;
+
+// I2S DAC (PCM5102A etc.), 53.267 kHz, BCK = 32 fs. Tie the DAC's SCK pin low.
+IO_LOC "i2s_bck" 39;
+IO_PORT "i2s_bck" IO_TYPE=LVCMOS33 PULL_MODE=NONE DRIVE=8;
+IO_LOC "i2s_lrck" 40;
+IO_PORT "i2s_lrck" IO_TYPE=LVCMOS33 PULL_MODE=NONE DRIVE=8;
+IO_LOC "i2s_data" 41;
+IO_PORT "i2s_data" IO_TYPE=LVCMOS33 PULL_MODE=NONE DRIVE=8;
+
+// Debug UART (TX only) on the MSPI MI pin; the on-board SPI flash stays deselected
+// because its CS (pin 2) is not driven and has a 4.7k pull-up.
+IO_LOC "uart_tx" 47;
+IO_PORT "uart_tx" IO_TYPE=LVCMOS33 PULL_MODE=NONE DRIVE=8;
+
+// SSD1315 OLED, I2C (module pull-ups to 3.3 V; power the module from 3.3 V)
+IO_LOC "oled_scl" 1;
+IO_PORT "oled_scl" IO_TYPE=LVCMOS33 PULL_MODE=UP DRIVE=8;
+IO_LOC "oled_sda" 48;
+IO_PORT "oled_sda" IO_TYPE=LVCMOS33 PULL_MODE=UP DRIVE=8;
+
+// microSD (SPI mode, 3.3 V). 44/46 have 4.7k pull-ups to 2.5 V on the board.
+IO_LOC "sd_miso" 42;
+IO_PORT "sd_miso" IO_TYPE=LVCMOS33 PULL_MODE=UP;
+IO_LOC "sd_mosi" 43;
+IO_PORT "sd_mosi" IO_TYPE=LVCMOS33 PULL_MODE=NONE DRIVE=8;
+IO_LOC "sd_clk" 44;
+IO_PORT "sd_clk" IO_TYPE=LVCMOS33 PULL_MODE=NONE DRIVE=8;
+IO_LOC "sd_cs_n" 46;
+IO_PORT "sd_cs_n" IO_TYPE=LVCMOS33 PULL_MODE=UP DRIVE=8;
+
+// (pins 18-23, formerly the serial SRAM, are free; the PDX now lives in the in-package HyperRAM)
+
+// External switches (to GND, internal pull-ups; nothing external is driven into these pins)
+IO_LOC "sw_n[0]" 13;
+IO_PORT "sw_n[0]" IO_TYPE=LVCMOS18 PULL_MODE=UP;
+IO_LOC "sw_n[1]" 16;
+IO_PORT "sw_n[1]" IO_TYPE=LVCMOS18 PULL_MODE=UP;
+IO_LOC "sw_n[2]" 33;
+IO_PORT "sw_n[2]" IO_TYPE=LVCMOS25 PULL_MODE=UP;
+IO_LOC "sw_n[3]" 27;
+IO_PORT "sw_n[3]" IO_TYPE=LVCMOS25 PULL_MODE=UP;
+IO_LOC "sw5_n" 17;
+IO_PORT "sw5_n" IO_TYPE=LVCMOS18 PULL_MODE=UP;

@@ -1,0 +1,57 @@
+# third-party sources (cloned separately) and downloaded tools
+/ext/
+/tools/*
+!/tools/gen_*.js
+!/tools/unvgz.js
+/zadig-*.exe
+
+# experiments, logs, backups
+/scratch/
+/flash_*.log
+*.bak
+*.bak[0-9]*
+
+# FPGA build outputs: keep only the bitstream that is flashed
+/fpga/build.log
+/fpga/impl/*
+!/fpga/impl/pnr/
+/fpga/impl/pnr/*
+!/fpga/impl/pnr/tangnano4k_vgm.fs
+
+# Keil build outputs: keep only the firmware image that is flashed
+/fw/keil/Objects/*
+!/fw/keil/Objects/vgm_player.bin
+/fw/keil/Listings/
+/fw/keil/build.log
+/fw/keil/*.uvguix.*
+/fw/keil/*.uvoptx
+/fw/keil/JLinkLog.txt
+
+# Gowin EMPU IP: generated locally with the Gowin IP Core Generator
+# (redistribution of the encrypted netlist is not ours to grant); see fpga/empu/README.md
+/fpga/empu/*
+!/fpga/empu/config.v
+!/fpga/empu/README.md
+
+
+# songs (copyrighted): not in the repository
+*.vgm
+*.vgz
+*.VGM
+*.VGZ
+
+# archived jt12 version: same rules (sources, bitstream and firmware image only)
+/ym2612_jt12/fpga/build.log
+/ym2612_jt12/fpga/impl/*
+!/ym2612_jt12/fpga/impl/pnr/
+/ym2612_jt12/fpga/impl/pnr/*
+!/ym2612_jt12/fpga/impl/pnr/tangnano4k_vgm.fs
+/ym2612_jt12/fw/keil/Objects/*
+!/ym2612_jt12/fw/keil/Objects/vgm_player.bin
+/ym2612_jt12/fw/keil/Listings/
+/ym2612_jt12/fw/keil/build.log
+/ym2612_jt12/fw/keil/*.uvguix.*
+/ym2612_jt12/fw/keil/*.uvoptx
+/ym2612_jt12/fpga/empu/*
+!/ym2612_jt12/fpga/empu/config.v
+!/ym2612_jt12/fpga/empu/README.md

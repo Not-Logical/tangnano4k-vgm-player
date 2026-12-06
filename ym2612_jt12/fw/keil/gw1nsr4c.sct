@@ -1,0 +1,18 @@
+; GW1NSR-4C EMPU memory map (Arm Compiler 6 / armlink scatter file)
+;   32 KB on-chip flash at 0x00000000
+;    8 KB SRAM at 0x20000000 (EMPU built with NUM_BRAMS_4)
+; Stack: top 1.5 KB of SRAM (main loop + PendSV VGM player + SysTick). No heap (do not use malloc).
+
+LR_IROM1 0x00000000 0x00008000 {
+  ER_IROM1 0x00000000 0x00008000 {
+    *.o (RESET, +First)
+    *(InRoot$$Sections)
+    .ANY (+RO)
+    .ANY (+XO)
+  }
+  RW_IRAM1 0x20000000 0x00001A00 {
+    .ANY (+RW +ZI)
+  }
+  ARM_LIB_STACK 0x20002000 EMPTY -0x600 {
+  }
+}

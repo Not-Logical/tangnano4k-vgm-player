@@ -1,0 +1,14 @@
+Local changes to upstream IKAOPM (see UPSTREAM_COMMIT.txt), made to fit the
+GW1NSR-4C block-RAM / register budget (EMPU 8 KB SRAM = 4 BSRAM):
+
+1. IKAOPM_pg.v   pg_submdl_fnumrom.o_DATA: syn_romstyle = "logic"
+                 (48-entry table no longer occupies a whole pROM BSRAM)
+2. IKAOPM_primitives.v  new module primitive_sr_ff (syn_srlstyle = "registers"),
+                 kept for reference. The MDX player used it for
+                 IKAOPM_eg.v u_cyc13r_cyc40r_attenlevel_sr (10 x 28 FFs) to save a
+                 BSRAM for its resampler; the VGM player has no resampler (I2S at
+                 the native 62.5 kHz), so that shift register is back to the
+                 upstream primitive_sr (inferred as one SDPB), which frees 280 FFs
+                 for the SN76489.
+
+Functionally identical; only the implementation style changes.

@@ -1,0 +1,5 @@
+FatFs R0.16 by ChaN, https://elm-chan.org/fsw/ff/
+Source: https://elm-chan.org/fsw/ff/arc/ff16.zip
+SHA-256 (zip): 99f7dc1f7e095356e4a9e3dbe29959090d8b948afe2bbc5441e52fdf4b85449e
+Unmodified except ffconf.h (read-only, LFN 64 chars, CP437, FF_FS_TINY, no RTC).
+diskio.c is project-specific (fw/src/diskio.c).

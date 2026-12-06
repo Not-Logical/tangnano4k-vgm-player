@@ -1,0 +1,13 @@
+Local changes to upstream JT12 (see UPSTREAM_COMMIT.txt). Only the files the
+YM2612 configuration needs were copied (plus adpcm/jt10_adpcm_div.v, used by
+jt12_pcm_interpol.v); the YM2203/YM2610 tops were left out.
+
+1. jt12_sh_rst.v  reset value written as (rstval ? all-ones : all-zeros):
+                  Gowin synthesis cannot index the scalar parameter rstval[0]
+                  (warning EX2428) and the EG shift registers must reset to 1s.
+2. jt12_logsin.v  sinelut:     syn_romstyle = "logic"
+   jt12_exprom.v  explut_jt51: syn_romstyle = "logic"
+                  The two 256-entry ROMs would each take a pROM block; the BSRAM
+                  goes to the 1024-entry command FIFO instead.
+
+Functionally identical; only the implementation style changes.
