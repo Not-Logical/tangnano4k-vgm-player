@@ -897,10 +897,14 @@ int main(void)
     uart_init(115200);
     uart_puts("\nTang Nano 4K VGM player\n");
 
-    if (oled_init() != 0) {
+    /* some modules answer only some time after power-up: retry ~0.5 s */
+    int oe;
+    for (int t = 0; (oe = oled_init()) != 0 && t < 20; t++)
+        delay_ms(25);
+    if (oe != 0) {
         /* diagnostics: line levels with both released, then a bus scan */
         uint32_t l = i2c_lines();
-        uart_puts("OLED: no ACK at 0x3C/0x3D. idle SCL=");
+        uart_puts(oe == -2 ? "OLED: init command not ACKed. idle SCL=" : "OLED: no ACK at 0x3C/0x3D. idle SCL=");
         uart_putdec((int32_t)(l & 1u));
         uart_puts(" SDA=");
         uart_putdec((int32_t)((l >> 1) & 1u));

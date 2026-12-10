@@ -57,6 +57,7 @@ int oled_init(void)
         0xD3, 0x00,         /* display offset */
         0x40,               /* start line 0 */
         0xAD, 0x8B,         /* DC-DC converter on (SH1106 internal pump) */
+        0x8D, 0x14,         /* SSD1306 charge pump on (SH1106: no-op + lower column 4) */
         0x32,               /* pump voltage 8.0 V */
         0xA1,               /* segment remap (flip X) - adjust to module orientation */
         0xC8,               /* COM scan reverse (flip Y) - adjust to module orientation */
@@ -74,7 +75,7 @@ int oled_init(void)
     present = 1;
     fails = 0;
     if (cmds(init, sizeof init) != 0)
-        return -1;
+        return -2;                  /* address ACKed, a command not */
     oled_clear();
     {
         static const uint8_t on[] = { 0xAF };
