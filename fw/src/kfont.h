@@ -9,7 +9,7 @@
 
 #include <stdint.h>
 
-#define KFONT_VIEW_PX   128
+#define KFONT_VIEW_PX   126     /* not 128: an SSD1306 wraps columns past 127 (OLED_COL_OFFSET 2) to the left edge */
 
 int  kfont_load(void (*progress)(uint32_t pct));  /* 0 = font loaded, -1 = no file, < -1 = bad file;
                                                     progress (may be 0) gets 0..100 % while copying */

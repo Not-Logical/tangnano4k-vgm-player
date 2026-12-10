@@ -108,7 +108,7 @@ uint32_t kfont_width(uint32_t len, int (*get)(uint32_t))
 
 void kfont_draw(int row, uint32_t x0, uint32_t len, int (*get)(uint32_t))
 {
-    uint8_t *line = oled_rowbuf;   /* KFONT_VIEW_PX = 128 bytes */
+    uint8_t *line = oled_rowbuf;   /* 128 bytes, KFONT_VIEW_PX used */
     uint8_t g[16];
 
     for (uint32_t page = 0; page < 2; page++) {

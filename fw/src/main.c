@@ -307,7 +307,7 @@ static void show_header(void)
     p = put_str(p, "/");
     p = put_dec(p, (uint32_t)num_songs, 3);
     while (p < line + 16) *p++ = ' ';
-    put_str(p, playing ? "PLAY" : paused ? "PAUS" : "STOP");
+    put_str(p, playing ? "PLAY" : paused ? "PAUSE" : "STOP");
     oled_line(0, line);
 }
 
@@ -463,7 +463,7 @@ static void meter_update(void)
         uint8_t m = (uint8_t)((0xFF00u >> meter_lvl[i]) | 0x80u);   /* bar grows up from bit 7 */
         for (int x = 0; x < 7; x++) oled_rowbuf[meter_x[i] + x] = m;
     }
-    oled_draw_cols(0, 7, oled_rowbuf, 128);
+    oled_draw_cols(0, 7, oled_rowbuf, 126);     /* 126: see KFONT_VIEW_PX */
     meter_drawn = 1;
 }
 
@@ -714,6 +714,9 @@ static void end_browse(void)
     if (!browsing)
         return;
     browsing = 0;
+    /* forget the browsing: the next turn starts at the playing song again */
+    if (!same_str(view_dir, play_dir))
+        set_view_dir(play_dir, play_dir_name);
     load_song(cur_song);
     show_song();
     if (playing || paused) {
@@ -921,7 +924,7 @@ int main(void)
     /* splash screen until the first song screen replaces it */
     oled_line(0, "");
     oled_line(1, "     VGM Player");
-    oled_line(2, "  YM2151+PSG+PCM");
+    oled_line(2, "   YM2151+PSG+PCM");
     oled_line(3, "");
     oled_line(4, "    Please wait.");
     oled_line(5, "");
